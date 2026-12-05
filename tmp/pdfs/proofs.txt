@@ -1,0 +1,207 @@
+# Sets, functions and convexity
+De Morgan's laws for an indexed family [CORE]
+Let {A_i} be subsets of one fixed universe U. Prove (union A_i)^c=intersection A_i^c and (intersection A_i)^c=union A_i^c.
+For arbitrary x∈U, x∈(union A_i)^c iff x belongs to none of the A_i, iff for every i, x∈A_i^c, iff x∈intersection A_i^c. Similarly, x∈(intersection A_i)^c iff there exists i with x∉A_i, iff x∈union A_i^c. Each chain is an equivalence, so both inclusions in each identity are proved.
+Socho: union ka negation 'har set ke bahar'; intersection ka negation 'kam se kam ek set ke bahar'.
+Indexed unions and intersections: endpoint questions [CORE]
+For n≥1 find the union and intersection of A_n=[0,n], B_n=(-1/n,1/n), and C_n=[0,n/(n+1)]. Justify all endpoints.
+For A_n, the union is [0,∞): if x≥0 choose an integer n≥max(1,x); no negative x is included. The intersection is A_1=[0,1] because these sets increase. For B_n, the union is (-1,1), since B_1 contains every other B_n. The intersection is {0}: zero is in every set, and if x≠0 choose n>1/abs(x) to exclude it. For C_n, the intersection is C_1=[0,1/2]. The union is [0,1): all right endpoints are below 1; for 0≤x<1 choose an integer n≥max(1,x/(1-x)). Then x≤n/(n+1). If indexing starts at n=0 instead, the last intersection becomes {0}, while the union is unchanged.
+Socho: pehle starting index aur smallest set dekho; limit endpoint automatically included nahi hota.
+Distributivity over an indexed union [CORE]
+Prove B∩(union A_i)=union(B∩A_i).
+For any x, membership of the left side means x∈B and x∈A_i for some i. This is equivalent to there being an i for which x∈B∩A_i, which is membership of the right side. Therefore the two sets are equal.
+Method: an arbitrary element and a chain of iff statements give a complete proof.
+Inverse images preserve unions and intersections [CORE]
+For f:A→B and sets C_i⊆B, prove f⁻¹(union C_i)=union f⁻¹(C_i) and f⁻¹(intersection C_i)=intersection f⁻¹(C_i).
+For x∈A, x∈f⁻¹(union C_i) iff f(x)∈C_i for some i, iff x∈f⁻¹(C_i) for some i. This proves the union identity. For intersections replace 'some i' by 'every i' in the same chain. No injectivity or surjectivity is needed. Here f⁻¹(C) means the set {x∈A:f(x)∈C}, which exists for every function.
+Trap: preimage notation does not assert the existence of an inverse function.
+Images of intersections: inclusion, counterexample and equality [CORE]
+Prove f(E∩F)⊆f(E)∩f(F). Show equality can fail. Prove equality for injective f.
+If y∈f(E∩F), then y=f(x) for some x∈E∩F; consequently y belongs to both images. For failure of equality, let f(x)=x² on R, E={-1}, F={1}. The image of E∩F is empty, but f(E)∩f(F)={1}. If f is injective and y belongs to both images, choose e∈E and t∈F with f(e)=y=f(t). Injectivity gives e=t, so this common input belongs to E∩F and y∈f(E∩F). Combined with the first inclusion, this gives equality.
+Socho: same output ka matlab same input sirf injectivity mein milta hai.
+Composition: injectivity and surjectivity [CORE]
+For f:A→B and g:B→C prove: (i) both injective imply g∘f injective; (ii) both onto imply g∘f onto; (iii) g∘f injective implies f injective; (iv) g∘f onto implies g onto.
+(i) If g(f(x))=g(f(y)), injectivity of g gives f(x)=f(y), and injectivity of f gives x=y. (ii) For z∈C, surjectivity of g gives b∈B with g(b)=z; surjectivity of f gives a∈A with f(a)=b. Then g(f(a))=z. (iii) If f(x)=f(y), apply g and then injectivity of g∘f to get x=y. (iv) Given z∈C choose a∈A with g(f(a))=z; then b=f(a) is a preimage under g. These are four separate implications, not converses.
+Trap: g∘f injective need not make g injective on all of B. Example f(x)=e^x and g(t)=t² on R.
+Intersections of convex sets and linear inequality sets [CORE]
+Prove an intersection of convex sets is convex, and prove H={x∈R^m:a·x≤b} is convex.
+Let x,y belong to C=intersection C_i and let t∈[0,1]. Every C_i contains x,y, hence also tx+(1-t)y. Thus the convex combination lies in C. If C is empty, the defining universal statement is vacuously true. For H, if a·x≤b and a·y≤b, then a·(tx+(1-t)y)=t(a·x)+(1-t)(a·y)≤tb+(1-t)b=b. Therefore the combination lies in H. Intersections of such half-spaces, including nonnegativity and budget constraints, are convex.
+Trap: unions of convex sets need not be convex; {0}∪{2} misses the midpoint 1.
+# Bounds and completeness
+Equivalence of the two supremum definitions [CORE]
+For nonempty S⊆R and s∈R prove: s=sup S iff s is an upper bound and, for every ε>0, some x∈S satisfies s-ε<x≤s.
+Suppose s=sup S. For ε>0, s-ε is smaller than the least upper bound, so it cannot be an upper bound. Thus some x∈S satisfies x>s-ε; the upper-bound property gives x≤s. Conversely, suppose the two stated conditions hold. If u<s were an upper bound, choose ε=s-u>0. Then a point x∈S has x>s-ε=u, contradicting that u bounds S above. Hence no smaller upper bound exists and s=sup S.
+Socho: candidate ko upper bound prove karo, phir usse chhota har candidate fail karao.
+Epsilon proofs for explicit suprema and infima [CORE]
+Prove sup(0,4)=4 and inf(0,4]=0. State which extrema are attained.
+Every x∈(0,4) satisfies x≤4. Given ε>0, set x=4-min(ε/2,2). Then 2≤x<4 and x>4-ε, proving the supremum by its epsilon characterization. Every x∈(0,4] satisfies x≥0. Set y=min(ε/2,2). Then 0<y≤2≤4 and y<ε, proving inf(0,4]=0. The set (0,4) has neither a maximum nor a minimum. The set (0,4] has maximum 4 and no minimum.
+Trap: a bound does not need to belong to the set; an attained maximum/minimum does.
+Supremum of a sum set [CORE]
+Let A,B be nonempty real sets bounded above. For A+B={a+b:a∈A,b∈B}, prove sup(A+B)=sup A+sup B.
+Put α=sup A and β=sup B. Every a+b≤α+β, so the proposed value is an upper bound. Given ε>0, choose a∈A with a>α-ε/2 and b∈B with b>β-ε/2. Then a+b>α+β-ε. Thus the upper bound can be approached from below as closely as desired, proving it is the supremum.
+Socho: do independent errors hain; dono ko ε/2 do.
+Reflection and multiplication by a scalar [CORE]
+For nonempty bounded S⊆R prove inf(-S)=-sup S. Derive sup(cS) for positive, zero and negative c.
+Let s=sup S. Since x≤s for x∈S, each -x≥-s, so -s is a lower bound for -S. If ℓ>-s, then -ℓ<s and hence some x∈S satisfies x>-ℓ. Its reflection -x<ℓ shows ℓ is not a lower bound. Thus inf(-S)=-s. For c>0, c sup S is an upper bound for cS. Given ε>0 choose x>sup S-ε/c; then cx>c sup S-ε. Hence sup(cS)=c sup S. For c=0, cS={0}, so its supremum is 0. For c<0, write cS=(-c)(-S), and use sup(-S)=-inf S, the reflected version of the first result. This gives sup(cS)=c inf S.
+Trap: a negative scalar reverses which extreme bound is used.
+Order properties of suprema and infima [CORE]
+Prove (i) nonempty A⊆B with B bounded above implies sup A≤sup B; (ii) if A,B are nonempty and every a∈A is ≤every b∈B, then sup A≤inf B.
+(i) The number sup B bounds all elements of A above, so leastness of sup A gives the result. (ii) Choose b_0∈B and a_0∈A. Then b_0 bounds A above and a_0 bounds B below, so both extreme bounds exist. Every b∈B is an upper bound for A; therefore sup A≤b for every b∈B. Thus sup A is a lower bound for B, and it is at most the greatest lower bound inf B.
+Trap: neither conclusion is necessarily strict, even if the original pointwise inequalities are strict.
+Archimedean property from completeness [CORE]
+Using completeness of R, prove N={1,2,...} is not bounded above.
+Suppose N were bounded above and set s=sup N. Since s-1 is not an upper bound, there exists n∈N with n>s-1. Then n+1>s. But n+1 is also a positive integer, contradicting that s bounds N above. Therefore for every real M there is an integer n>M. As a consequence, for every ε>0 there exists N with 1/N<ε.
+Method: use a point near the alleged supremum, then exploit closure of N under adding 1.
+# Sequences
+Direct epsilon-N proofs for standard limits [CORE]
+Prove (i) 1/n→0, (ii) (3n+1)/(2n²+n)→0, and (iii) (-1)^n/2^n→0. Give explicit positive integer cutoffs.
+Let ε>0. (i) Choose N=floor(1/ε)+1. For n≥N, abs(1/n)=1/n<ε. (ii) The expression equals 1/n+1/(2n+1)<3/(2n). Choose N=floor(3/(2ε))+1. Every n≥N has absolute error <ε. (iii) For n≥1, 2^n≥n, so abs((-1)^n/2^n)=2^(-n)≤1/n. The cutoff in (i) works here too. Therefore all three sequences converge to zero.
+Socho: pehle error simplify ya bound karo; phir integer N choose karke har n≥N verify karo.
+Uniqueness of a sequence limit [CORE]
+Prove a real sequence cannot converge to two distinct limits.
+Suppose a_n→a and a_n→b with a≠b. Set ε=abs(a-b)/3>0. Choose cutoffs N_1,N_2 for the two limits, and take n≥max(N_1,N_2). Then abs(a-b)≤abs(a-a_n)+abs(a_n-b)<2ε=2 abs(a-b)/3, a contradiction. Thus a=b.
+Method: separate the alleged limits by disjoint small neighborhoods.
+Every convergent sequence is bounded [CORE]
+Prove the theorem and disprove its converse.
+Let a_n→a. For ε=1 choose N such that n≥N implies abs(a_n-a)<1. By the triangle inequality, abs(a_n)<abs(a)+1 on this tail. Let M be the maximum of {abs(a)+1} together with the finitely many values abs(a_1),...,abs(a_(N-1)); if N=1, only the first entry is used. Then abs(a_n)≤M for all n. The converse fails: (-1)^n is bounded by 1 but its even and odd subsequences converge to 1 and -1.
+Trap: bounding only the tail is insufficient until the finitely many early terms are included.
+Sum and scalar multiple rules [CORE]
+If a_n→a, b_n→b and c∈R, prove a_n+b_n→a+b and ca_n→ca.
+Given ε>0, choose N_1 for abs(a_n-a)<ε/2 and N_2 for abs(b_n-b)<ε/2. For n≥max(N_1,N_2), abs((a_n+b_n)-(a+b))≤abs(a_n-a)+abs(b_n-b)<ε. For scalar multiplication, if c=0 the result is immediate. Otherwise choose N for abs(a_n-a)<ε/abs(c). Then abs(ca_n-ca)=abs(c)abs(a_n-a)<ε for every n≥N.
+Trap: use the maximum of cutoffs, so both required inequalities hold together.
+Product rule for sequence limits [CORE]
+If a_n→a and b_n→b, prove a_n b_n→ab directly.
+Convergence makes (a_n) bounded. Choose M≥1 with abs(a_n)≤M for every n. Write a_n b_n-ab=a_n(b_n-b)+b(a_n-a). Given ε>0, choose N_1 such that abs(b_n-b)<ε/(2M), and N_2 such that abs(a_n-a)<ε/(2(abs(b)+1)). For n≥max(N_1,N_2), the absolute error is at most M abs(b_n-b)+abs(b)abs(a_n-a)<ε/2+ε/2=ε. Thus the product converges to ab.
+Method: add and subtract a_n b; control one factor by boundedness.
+Reciprocal and quotient limit rules [CORE]
+If b_n→b≠0, prove 1/b_n→1/b on the eventually nonzero tail. Deduce the quotient rule when a_n→a.
+Choose N_0 so that n≥N_0 implies abs(b_n-b)<abs(b)/2. Then abs(b_n)≥abs(b)-abs(b_n-b)>abs(b)/2, so reciprocals are defined on this tail. Moreover abs(1/b_n-1/b)=abs(b_n-b)/(abs(b_n)abs(b))≤2 abs(b_n-b)/abs(b)². Given ε>0 choose N_1 making abs(b_n-b)<ε abs(b)²/2. The maximum of N_0,N_1 works. The product rule applied to a_n and 1/b_n gives a_n/b_n→a/b. If some earlier b_n is zero, the quotient formula is only a tail sequence unless early values are assigned separately.
+Trap: b≠0 ensures eventual nonzero terms, not that every original term is nonzero.
+Monotone convergence theorem [CORE]
+Prove every increasing real sequence bounded above converges to the supremum of its range. State the decreasing analogue.
+Let S={a_n:n≥1} and s=sup S, which exists by completeness. Given ε>0, there is an index N with s-ε<a_N≤s. Since the sequence is increasing, for every n≥N, s-ε<a_N≤a_n≤s. Therefore abs(a_n-s)<ε and a_n→s. For a decreasing sequence bounded below, apply the result to -a_n to obtain convergence to inf{a_n:n≥1}.
+Trap: use a_n≤s, not a_n<s; a sequence can attain its supremum or be constant.
+Subsequence theorem and divergence test [CORE]
+Prove a subsequence of a convergent sequence has the same limit. Use it to show (-1)^n diverges.
+Let a_n→a and let a_(n_k) be a subsequence with strictly increasing positive indices n_k. Then n_k≥k. Given ε>0 choose N with n≥N implying abs(a_n-a)<ε. For k≥N, n_k≥N, so abs(a_(n_k)-a)<ε. Thus a_(n_k)→a. Now (-1)^(2k)=1 and (-1)^(2k-1)=-1. If the original sequence converged, both subsequences would have its unique limit, impossible because 1≠-1.
+Method: explicitly use n_k≥k to move from the subsequence cutoff to the original tail.
+Even and odd subsequences with a common limit [CORE]
+If a_(2k)→L and a_(2k-1)→L, prove a_n→L.
+Given ε>0, choose K_e so that k≥K_e implies abs(a_(2k)-L)<ε and K_o so that k≥K_o implies abs(a_(2k-1)-L)<ε. Put K=max(K_e,K_o) and N=2K. If n≥N is even, write n=2k with k≥K. If n≥N is odd, write n=2k-1; then k≥K. In either case abs(a_n-L)<ε. Hence a_n→L.
+Trap: cutoffs in subsequence position and cutoffs in original indices need not be the same number.
+Finite alterations and missing initial values [CORE]
+Prove finite alterations preserve a limit. Apply this to a_n=1/((n-4)(n-7)) except a_4=10,a_7=2.
+If b_n=a_n for n>K and a_n→L, let N_ε be an original convergence cutoff. For N=max(N_ε,K+1), every n≥N satisfies abs(b_n-L)=abs(a_n-L)<ε. For the given example, when n≥14, both n-4 and n-7 are at least n/2, so abs(a_n)≤4/n². Choose N=max(14,floor(2/√ε)+1). Then n≥N gives 4/n²<ε. Thus this fully defined sequence tends to zero. Without the assigned terms at 4 and 7, the displayed rational formula alone would not define a sequence on all positive integers.
+Socho: convergence tail ki property hai; undefined terms ko values dena phir bhi zaroori hai.
+Order preservation and squeeze theorem [CORE]
+Prove (i) a_n≤b_n eventually and a_n→a,b_n→b imply a≤b; (ii) if a_n≤c_n≤b_n eventually and both outer sequences tend to L, then c_n→L.
+(i) If a>b, set ε=(a-b)/3. Beyond the two convergence cutoffs and the order cutoff, a_n>a-ε>b+ε>b_n, a contradiction. Therefore a≤b. (ii) Given ε>0, sufficiently late a_n>L-ε and b_n<L+ε. Combining these with the eventual inequalities gives L-ε<c_n<L+ε, so abs(c_n-L)<ε. Thus c_n→L.
+Trap: a_n<b_n does not force a<b; take a_n=0,b_n=1/n.
+Vector convergence is componentwise convergence [CORE]
+For x_n,x∈R^m with the Euclidean norm, prove x_n→x iff each coordinate x_(n,j)→x_j.
+If norm(x_n-x)→0, then abs(x_(n,j)-x_j)≤norm(x_n-x) for each j, proving coordinate convergence. Conversely, fix ε>0. For each j choose N_j so that n≥N_j gives abs(x_(n,j)-x_j)<ε/√m. Take N=max(N_1,...,N_m). For n≥N, norm(x_n-x)²=Σ_j abs(x_(n,j)-x_j)²< m(ε²/m)=ε². Taking square roots proves the norm is below ε.
+Method: finite dimension lets one take the maximum of finitely many cutoffs.
+# Metrics and topology
+Prove the usual and maximum-coordinate distances are metrics [CORE]
+Prove d(x,y)=abs(x-y) is a metric on R and d∞(x,y)=max_j abs(x_j-y_j) is a metric on R^m.
+For absolute difference, nonnegativity and symmetry follow from absolute value; distance is zero iff x=y. The triangle inequality is abs(x-z)≤abs(x-y)+abs(y-z). For d∞, nonnegativity and symmetry hold coordinatewise, and d∞=0 iff every coordinate agrees. For each j, abs(x_j-z_j)≤abs(x_j-y_j)+abs(y_j-z_j)≤d∞(x,y)+d∞(y,z). Taking the maximum over j gives the triangle inequality.
+Method: proving a metric requires all axioms; disproving one needs only one failed axiom.
+Four decisive non-metric counterexamples [CORE]
+On R, disprove that each of x-y, abs(x²-y²), abs(x-2y), and (x-y)² defines a metric.
+For x-y, d(0,1)=-1 violates nonnegativity. For abs(x²-y²), d(-1,1)=0 although -1≠1, violating identity of indiscernibles. For abs(x-2y), d(1,1)=1, violating zero self-distance. For (x-y)², d(0,2)=4>1+1=d(0,1)+d(1,2), violating the triangle inequality. Each one explicit failure settles the corresponding question.
+Trap: symmetry and positivity alone are not enough to prove that a formula is a metric.
+Discrete metric, balls and open sets [CORE]
+On any nonempty X define d(x,y)=0 for x=y and 1 otherwise. Prove it is a metric, compute open/closed balls, and show every subset is open and closed.
+The first three metric properties are immediate. If x=z, the triangle inequality has left side zero. If x≠z, at least one of x≠y or y≠z holds, so d(x,y)+d(y,z)≥1=d(x,z). For r>0, B(x,r)={x} when r≤1 and X when r>1. The closed ball is {x} when 0<r<1 and X when r≥1. For any A⊆X and x∈A, B(x,1/2)={x}⊆A, so A is open. Its complement is open by the same argument, hence A is also closed.
+Trap: at r=1, the open ball is {x} but the closed ball is X.
+Every open ball is open; every closed ball is closed [CORE]
+Prove both statements in an arbitrary metric space (X,d).
+For y∈B(x,r), set ρ=r-d(x,y)>0. If d(y,z)<ρ, the triangle inequality gives d(x,z)≤d(x,y)+d(y,z)<r. Thus B(y,ρ)⊆B(x,r), proving openness. Let C={z:d(x,z)≤r}. For y∉C, set ρ=(d(x,y)-r)/2>0. If d(y,z)<ρ, the reverse triangle inequality gives d(x,z)≥d(x,y)-d(y,z)>d(x,y)-ρ>r. Thus a ball about y lies in X\C. The complement is open, so C is closed.
+Method: take a radius based on the positive gap to the boundary.
+Unions, finite intersections, and infinite-intersection trap [CORE]
+Prove arbitrary unions and finite intersections of open sets are open. Give a counterexample for an infinite intersection.
+For x∈union U_i, choose an i with x∈U_i. Since U_i is open, some ball about x lies in U_i and hence in the union. For x∈U_1∩...∩U_k, choose r_j>0 with B(x,r_j)⊆U_j. The radius r=min(r_1,...,r_k)>0 gives a ball contained in every U_j. For infinitely many sets, the radii may have infimum zero: intersection over n≥1 of (-1/n,1/n) is {0}, which is not open in R. Taking complements also proves arbitrary intersections and finite unions of closed sets are closed.
+Trap: the positive minimum argument requires a finite family.
+# Continuity
+Equivalence of epsilon-delta and sequential continuity [CORE]
+For f:A⊆R^m→R and c∈A prove the two continuity criteria are equivalent.
+Suppose the epsilon-delta criterion holds and x_n∈A converges to c. Given ε>0 choose δ>0 so that norm(x-c)<δ implies abs(f(x)-f(c))<ε. Convergence of x_n gives a cutoff after which norm(x_n-c)<δ; hence f(x_n)→f(c). Conversely, suppose sequential continuity holds but the epsilon-delta condition fails. Then some ε_0>0 has the property that for every δ>0 there is x∈A with norm(x-c)<δ and abs(f(x)-f(c))≥ε_0. Choose x_n using δ=1/n. Then x_n→c but f(x_n) cannot converge to f(c), a contradiction.
+Method: failure of a neighborhood condition produces a bad sequence by choosing δ=1/n.
+Direct continuity proofs: abs(x) and x² [CORE]
+Prove abs(x) is continuous at every c∈R, and prove x² is continuous at c using epsilon-delta.
+The reverse triangle inequality gives abs(abs(x)-abs(c))≤abs(x-c). Given ε>0 choose δ=ε. For x², write abs(x²-c²)=abs(x-c)abs(x+c). If abs(x-c)<1, then abs(x+c)≤abs(x-c)+2abs(c)<1+2abs(c). Choose δ=min(1,ε/(1+2abs(c))). Whenever abs(x-c)<δ, the product is less than ε. Both functions are therefore continuous everywhere.
+Socho: x² mein variable factor x+c ko pehle local bound do.
+Discontinuity by sequences and by paths [CORE]
+Show f(x)=sin(1/x) for x≠0 with f(0)=0 is discontinuous at 0; show F(x,y)=xy/(x²+y²) off the origin with F(0,0)=0 is discontinuous there.
+For the first function take x_n=1/(π/2+2πn) and y_n=1/(3π/2+2πn). Both approach zero, but f(x_n)=1 and f(y_n)=-1. Thus the sequential criterion fails. For the second function, along (t,0) the value is 0, whereas along (t,t) with t≠0 it is 1/2. These give incompatible limits as t→0. It is enough to use the single bad sequence (1/n,1/n), whose images are 1/2 instead of approaching F(0,0)=0.
+Trap: agreement along coordinate axes alone does not establish a multivariable limit.
+Continuity preserves sign locally [CORE]
+If f is continuous at c and f(c)>0, prove it stays positive on some neighborhood. Give the negative analogue.
+Set ε=f(c)/2>0. Continuity gives δ>0 such that every domain point x with norm(x-c)<δ has abs(f(x)-f(c))<f(c)/2. Consequently f(x)>f(c)-f(c)/2=f(c)/2>0. If f(c)<0, apply the same reasoning to -f, or choose ε=abs(f(c))/2 to obtain f(x)<f(c)/2<0 nearby.
+Method: choose the permitted error to be smaller than the distance of f(c) from zero.
+Intermediate Value Theorem: a complete supremum proof [CORE]
+Let f be continuous on [a,b], a<b, with f(a)<0<f(b). Prove there is c∈(a,b) with f(c)=0.
+Define S={x∈[a,b]:f(x)≤0}. This set is nonempty since a∈S, and bounded above by b. Let c=sup S. Continuity and the strict endpoint signs give intervals inside [a,b] near a where f<0 and near b where f>0. The first contains points larger than a in S, so c>a; the second excludes S near b, so c<b. If f(c)<0, sign preservation gives a point just to the right of c, still in [a,b], with negative f-value; this is a member of S larger than its upper bound c, impossible. If f(c)>0, choose η>0 small enough that (c-η,c+η)⊆(a,b) and f>0 there. The supremum property gives x∈S with c-η<x≤c, a contradiction. Thus f(c)=0.
+Trap: b∉S alone does not imply sup S<b. Use continuity and the positive sign near b to obtain a genuine gap.
+Existence and uniqueness of a root [CORE]
+Prove x³+3x+1=0 has exactly one real root, lying in (-2,2). Also prove e^x-3x=0 has exactly one root in (0,1).
+For p(x)=x³+3x+1, p(-2)=-13 and p(2)=15, so IVT gives a root in (-2,2). If y>x, then p(y)-p(x)=(y-x)(y²+xy+x²+3)>0, since y²+xy+x²≥0. Thus p is strictly increasing on R and has at most one root. For q(x)=e^x-3x, q(0)=1>0 and q(1)=e-3<0, so IVT gives a root in (0,1). On [0,1], q'(x)=e^x-3≤e-3<0, giving uniqueness in that interval. This last uniqueness statement is restricted to (0,1), not to all of R.
+Trap: IVT proves existence; uniqueness requires a separate argument.
+# Derivatives: one and several variables
+Differentiability implies continuity; converse fails [CORE]
+Prove the implication for f:R→R at an interior point c and provide a counterexample to its converse.
+For h≠0, f(c+h)-f(c)=[(f(c+h)-f(c))/h]h. Differentiability makes the bracket tend to the finite value f'(c), while h→0, so the product tends to zero. Hence f(c+h)→f(c), establishing continuity. Conversely, f(x)=abs(x) is continuous at zero since abs(f(x)-f(0))=abs(x)→0. Its difference quotient at zero is 1 for h>0 and -1 for h<0, so the derivative does not exist there.
+Trap: continuous does not mean differentiable, even for a familiar graph.
+Product and quotient rules from difference quotients [CORE]
+Assume f,g are differentiable at c. Prove the product rule, then the reciprocal and quotient rules when the denominators are nonzero.
+For h≠0, [(fg)(c+h)-(fg)(c)]/h = f(c+h)[g(c+h)-g(c)]/h + g(c)[f(c+h)-f(c)]/h. Continuity of f at c and the two derivative limits give (fg)'(c)=f(c)g'(c)+g(c)f'(c). If g(c)≠0, continuity ensures g(c+h)≠0 for small h. The reciprocal difference quotient is -[g(c+h)-g(c)]/[h g(c+h)g(c)], whose limit is -g'(c)/g(c)². Apply the product rule to f·(1/g) to obtain (f/g)'(c)=[f'(c)g(c)-f(c)g'(c)]/g(c)².
+Method: add and subtract a cross term to split a product difference.
+Chain rule via a differentiability remainder [CORE]
+For f differentiable at c and g differentiable at f(c), prove (g∘f)'(c)=g'(f(c))f'(c).
+Put u=f(c) and Δ(h)=f(c+h)-f(c). Differentiability of g allows the expression g(u+v)=g(u)+g'(u)v+r(v), where r(v)/abs(v)→0 as v→0 and r(0)=0. Thus the composite difference quotient equals g'(u)Δ(h)/h+r(Δ(h))/h. The first term tends to g'(u)f'(c). Since Δ(h)/h→f'(c), it is bounded near zero. Given any η>0, sufficiently small Δ satisfies abs(r(Δ))≤η abs(Δ), including Δ=0. Therefore abs(r(Δ(h))/h)≤η abs(Δ(h)/h), so this term tends to zero. The required derivative follows.
+Trap: a naive division by f(c+h)-f(c) may divide by zero. The remainder proof covers those h too.
+Linear approximation and a worked derivative [CORE]
+Show differentiability at c is equivalent to f(c+h)=f(c)+Ah+r(h) with r(h)/abs(h)→0. Find A for f(x)=x², and differentiate sin(log(x²+1)).
+If f'(c) exists, set A=f'(c) and r(h)=f(c+h)-f(c)-Ah. For h≠0, r(h)/h is the difference quotient minus A, hence tends to zero; its absolute value tends to zero too. Conversely, divide the assumed expansion by h to get the difference quotient A+r(h)/h→A. For x², (c+h)²=c²+2ch+h², so A=2c and r(h)=h² with abs(r(h))/abs(h)=abs(h)→0. The chain rule gives d/dx sin(log(x²+1))=cos(log(x²+1))·[1/(x²+1)]·2x.
+Socho: tangent approximation ka error, step size ke comparison mein aur chhota hona chahiye.
+Differentiability in R^m implies continuity and partial derivatives [CORE]
+Assume f(c+h)=f(c)+a·h+r(h), where r(h)/norm(h)→0. Prove continuity and show ∂f/∂x_j(c)=a_j.
+By Cauchy-Schwarz, abs(f(c+h)-f(c))≤norm(a)norm(h)+abs(r(h)), which tends to zero because r(h)=o(norm(h)). Thus f is continuous at c. Set h=t e_j. Then [f(c+t e_j)-f(c)]/t=a_j+r(t e_j)/t. The magnitude of the last term equals abs(r(t e_j))/abs(t)→0, since norm(t e_j)=abs(t). Therefore the jth partial exists and equals a_j. In particular the linear coefficient must be the gradient, so it is unique.
+Trap: use norm(h) for the multivariable remainder; separate coordinate derivatives alone do not prove differentiability.
+Continuous with partial derivatives, yet not differentiable [CORE]
+Let f(0,0)=0 and f(x,y)=xy/√(x²+y²) otherwise. Prove continuity at the origin and both coordinate partials there, but disprove differentiability.
+Write r=√(x²+y²). The inequality 2abs(xy)≤x²+y² gives abs(f(x,y))≤r/2, proving continuity at the origin. On both coordinate axes the function is zero, so f_x(0,0)=f_y(0,0)=0. If f were differentiable, its gradient would be (0,0), and f(x,y)/r would tend to zero. Along x=y=t≠0, this ratio is t²/(2t²)=1/2. Thus the required remainder condition fails and f is not differentiable.
+Trap: even continuity plus all coordinate partials at the point is insufficient.
+Directional derivatives, steepest increase and level sets [CORE]
+For differentiable f prove D_u f(c)=∇f(c)·u. Find the maximum rate over unit directions and explain orthogonality to a differentiable level-set curve.
+Substitute h=tu into the differentiability expansion and divide by t. For fixed u≠0, the remainder divided by t tends to zero since norm(tu)=abs(t)norm(u); for u=0 the result is immediate. Thus D_u f(c)=∇f(c)·u. For norm(u)=1, Cauchy-Schwarz gives D_u f(c)≤norm(∇f(c)). If the gradient is nonzero, equality is attained by u=∇f(c)/norm(∇f(c)); the minimum is the negative of this rate in the opposite direction. If γ(t) is a differentiable curve with γ(0)=c and f(γ(t)) constant, the chain rule gives 0=∇f(c)·γ'(0). Hence the gradient is perpendicular to each such tangent vector. If ∇f(c)=0, every directional rate is zero and there is no unique gradient direction.
+Trap: comparing rates requires unit direction vectors; otherwise scaling u scales the rate.
+Gradient, Hessian, tangent plane and chain rule calculation [CORE]
+For f(x,y)=x²+3xy+2y² find its gradient, Hessian and tangent plane at (1,1). If x(t)=t,y(t)=t², compute d/dt f(x(t),y(t)) at t=1.
+The gradient is (2x+3y,3x+4y), and H=[[2,3],[3,4]]. At (1,1), f=6 and ∇f=(5,7), so the tangent plane is z=6+5(x-1)+7(y-1)=5x+7y-6. The path velocity at t=1 is (1,2). The chain rule therefore gives derivative (5,7)·(1,2)=19. Direct checking gives f(t,t²)=t²+3t³+2t⁴, whose derivative at 1 is 2+9+8=19.
+Method: compute derivatives symbolically, then substitute the evaluation point.
+# Optimization: proofs and solved applications
+Interior first-order necessary condition [CORE]
+Prove that if differentiable f:R^m→R has an interior local maximum or minimum at c, then ∇f(c)=0.
+For each coordinate j consider φ_j(t)=f(c+t e_j). Interiority ensures both positive and negative small t are feasible. At a local maximum, [φ_j(t)-φ_j(0)]/t≤0 for t>0 and ≥0 for t<0. Since the two-sided derivative exists, its value must be both ≤0 and ≥0, hence zero. This derivative is ∂f/∂x_j(c). Every component therefore vanishes. For a minimum reverse the inequalities, with the same conclusion. A counterexample to sufficiency is f(x)=x³ at zero.
+Trap: boundary extrema need not have a zero derivative; f(x)=x on [0,1] is the simplest example.
+Second-order necessary and sufficient conditions [CORE]
+For f∈C² near an interior stationary point c, prove the Hessian is negative semidefinite at a local maximum. Explain why negative definiteness is sufficient and semidefiniteness alone is inconclusive.
+If c is a local maximum, fix any direction z and consider q(t)=f(c+tz). It has a local maximum at 0. The second-order expansion with q'(0)=0 gives q(t)-q(0)=(1/2)q''(0)t²+o(t²); a positive q''(0) would contradict the maximum. Thus q''(0)=zᵀH(c)z≤0 for every z. For sufficiency, if H(c) is negative definite, continuity on the unit sphere gives μ>0 with uᵀH(c)u≤-μ for every unit u. Taylor's expansion and ∇f(c)=0 give f(c+h)-f(c)=(1/2)hᵀH(c)h+o(norm(h)²)<0 for all sufficiently small nonzero h. Hence c is a strict local maximum. Reverse signs for minima. A zero Hessian is inconclusive: x⁴, -x⁴ and x³ have, respectively, a strict minimum, strict maximum and neither at zero.
+Trap: semidefinite is the necessary test; definite is a sufficient test at a stationary point.
+Classify critical points and check boundaries [CORE]
+(i) Classify the origin for f(x,y)=x²+y², g(x,y)=x²-y² and h(x,y)=x³-3xy². (ii) Find global extrema of p(x)=2x³-3x² on [-2,∞).
+(i) All three gradients vanish at the origin. For f, the value is positive at every nonzero point, so the origin is a strict global minimum; H=diag(2,2). For g, the signs along the x- and y-axes differ, so it is a saddle; H=diag(2,-2). For h, H(0)=0, but h(t,0)=t³ has both signs arbitrarily close to zero, so the origin is neither a local maximum nor a local minimum. (ii) p'(x)=6x(x-1), so stationary points are 0 and 1; p''(x)=12x-6 makes 0 a strict local maximum and 1 a strict local minimum. The derivative is positive on [-2,0), negative on (0,1), and positive on (1,∞). Compare p(-2)=-28, p(0)=0,p(1)=-1; the global minimum is -28 at -2. Since p(x)→∞, no global maximum exists.
+Trap: stationary-point classification alone does not settle a global problem on a domain with a boundary or unbounded directions.
+Equality-constrained optimization: Lagrange and global verification [EXTENSION]
+Maximize and minimize f(x,y)=xy subject to x+y=2 with x,y≥0. Then state the regular equality-constrained second-order test.
+The feasible set is the closed segment {(x,2-x):0≤x≤2}, so continuous f attains both extrema. At a relative interior solution, use L=xy+λ(2-x-y). Stationarity gives y-λ=0 and x-λ=0, while x+y=2 gives x=y=λ=1. On the whole segment, f=x(2-x)=1-(x-1)²≤1, giving the unique maximum 1 at (1,1). The endpoint values at (0,2),(2,0) are zero; since x,y≥0, zero is the minimum. For C² equality constraints with full row rank Dg and a stationary multiplier vector, the relevant Hessian is H_L=D²f+Σλ_jD²g_j. Strict negativity of zᵀH_Lz for all nonzero tangent z satisfying Dg z=0 implies a strict constrained local maximum; strict positivity implies a strict constrained local minimum. These are extrema relative to the feasible set.
+Trap: equality-only stationary equations do not replace checking the endpoints created by nonnegativity constraints.
+Why constraint qualification matters [EXTENSION]
+Maximize f(x,y)=-y subject to g(x,y)=y³-x²=0. Show a global maximum exists at (0,0), yet no multiplier satisfies the standard stationarity equation there.
+Feasibility gives y³=x²≥0, hence y≥0. Thus f=-y≤0, with equality only when y=0 and consequently x=0. The origin is the unique global maximum. However ∇g=(-2x,3y²)=(0,0) there, so the rank condition fails. Since ∇f=(0,-1), the equation ∇f+λ∇g=0 reduces to (0,-1)=0, impossible for every λ. This does not contradict the regular Lagrange theorem because its constraint qualification is absent.
+Trap: failure of a constraint qualification means standard multipliers may miss an optimum. Inspect such feasible points separately.
+KKT conditions: active and inactive cases, fully solved [EXTENSION]
+Maximize f(x)=-(x-2)² subject to 0≤x≤1. Use the convention h_1=x≥0,h_2=1-x≥0 and L=f+λ_1h_1+λ_2h_2. Also describe the inactive case if the objective is -(x-1/2)².
+The feasible interval is compact and f continuous, so a maximum exists. KKT equations are -2(x-2)+λ_1-λ_2=0, λ_1,λ_2≥0, λ_1x=0, λ_2(1-x)=0, with 0≤x≤1. If 0<x<1 then both multipliers vanish, giving x=2, infeasible. At x=0, λ_2=0 and stationarity gives λ_1=-4, violating its sign. At x=1, λ_1=0 and stationarity gives λ_2=2, valid. The objective increases throughout [0,1] because f'(x)=4-2x>0, so x*=1 is the unique global maximum with value -1. For -(x-1/2)² the interior point x*=1/2 has both constraints inactive and both multipliers zero; its objective value 0 is the unique global maximum. A suitable constraint qualification underlies necessity of the usual KKT equations; it holds in these examples.
+Trap: for maximization with h≥0 and a plus-sign Lagrangian, multipliers are nonnegative. Keep feasibility, stationarity, signs and slackness together.

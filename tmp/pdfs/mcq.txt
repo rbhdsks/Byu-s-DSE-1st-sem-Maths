@@ -1,0 +1,110 @@
+# Sets and convexity
+For A_n=[0,n], n≥1, what are (union A_n, intersection A_n)?|([0,∞),[0,1])|([0,∞),{0})|([0,1],[0,∞))|(R,empty set)|The intervals increase; A_1 is the smallest, and every nonnegative real lies in some A_n.
+For A_n=[0,n/(n+1)], n≥0, the union is:|[0,1)|(0,1)|[0,1]|{0}|Every endpoint is below 1; each x in [0,1) is eventually included. The starting index matters for the intersection, which is {0}.
+For A_n=(-1/n,1/n), n≥1, the intersection is:|{0}|empty set|(-1,1)|[-1,1]|Zero belongs to every interval. For x≠0 choose n>1/abs(x), excluding x.
+The complement of an indexed union is:|The intersection of the complements|The union of the complements|The complement of each single set only|Always empty|Not belonging to any A_i means belonging to every A_i complement.
+For A_n={-n,n}, n≥0, the union is:|Z|N|R|{0}|All nonnegative and negative integers occur, and no noninteger occurs.
+Which set is countably infinite?|Z|(0,1)|R|[0,1]|Integers can be listed 0,1,-1,2,-2,... . Intervals with positive length are uncountable.
+Which pair of sets is both open and closed in the usual R?|empty set and R|(0,1) and [0,1]|{0} and {1}|Q and R\Q|The whole space and empty set are always both open and closed.
+Which set is convex in R²?|{(x,y):x+y≤1}|{(x,y):x²+y²=1}|{(0,0),(1,1)}|{(x,y):xy=1}|A linear half-space contains every segment joining its points; the other sets do not.
+An arbitrary intersection of convex sets is:|Convex|Always nonempty|Always bounded|Never closed|A segment joining two points in the intersection lies in every constituent set. The resulting intersection may be empty; the empty set is convex.
+The union of two convex sets is:|Not necessarily convex|Always convex|Always nonconvex|Always connected|For example {0} and {2} are convex in R, but their union misses their midpoint.
+# Functions and inverse images
+For f:R→R, f(x)=x², which is correct?|Neither injective nor surjective|Injective only|Surjective only|Bijective|f(1)=f(-1), and negative numbers are not in its range.
+For f:[0,∞)→[0,∞), f(x)=x², which is correct?|Bijective|Injective but not onto|Onto but not injective|Neither|Every nonnegative y has the unique nonnegative preimage √y.
+For f:R→R², f(t)=(-t,t), which is correct?|Injective but not surjective|Bijective|Surjective but not injective|Neither|The second coordinate determines t, but (0,1) is not an output.
+If g∘f is injective, what must hold?|f is injective|g is injective on its whole domain|f is surjective|g is constant|Equal f-values would give equal composite values; g need only be injective on f(A).
+If g∘f is surjective, what must hold?|g is surjective|f is surjective|g is injective|f is bijective|Every output of the composite is an output of g. f need not cover all of g's domain.
+If f and g are both surjective, then g∘f is:|Surjective|Necessarily injective|Necessarily constant|Never surjective|Lift an arbitrary target first through g, then through f.
+Which identity always holds for f:A→B and C,D⊆B?|f⁻¹(C∩D)=f⁻¹(C)∩f⁻¹(D)|f(E∩F)=f(E)∩f(F) for every E,F⊆A|f(A)=B|f⁻¹({b}) is always a singleton|Inverse-image membership preserves both conjunction and disjunction, without injectivity assumptions.
+For E,F⊆A, which always holds?|f(E∩F)⊆f(E)∩f(F)|f(E)∩f(F)⊆f(E∩F)|f(E∩F)=f(E)∩f(F)|f(E)∩f(F)=empty set|A single input in both sets gives an output in both images; different inputs can share an output.
+For f(x)=x² on R, f⁻¹({4}) is:|{-2,2}|{2}|{-4,4}|{16}|This is a preimage set, not a claim that a global inverse function exists.
+For f:A→B, a two-sided inverse function B→A exists exactly when f is:|Bijective|Only injective|Only surjective|Constant|Each b∈B must have exactly one preimage.
+# Bounds and completeness
+For S=(0,4], (sup S,inf S,max S,min S) is:|(4,0,4,does not exist)|(4,0,4,0)|(4,0,does not exist,0)|(5,0,4,does not exist)|Supremum and infimum are bounds; maximum and minimum must also belong to S.
+Which is the epsilon characterization of s=sup S, once s is an upper bound?|For every ε>0 some x∈S satisfies x>s-ε|For every ε>0 all x∈S satisfy x>s-ε|Some ε>0 works for all x∈S|s∈S|There must be set elements arbitrarily close below s; they need not equal s.
+For S={1/n:n≥1}, (sup S,inf S) is:|(1,0)|(1,1)|(0,1)|(∞,0)|The largest term is 1 and terms approach 0 without reaching it.
+For S={1-1/n:n≥1}, (sup S,min S) is:|(1,0)|(1,1)|(0,0)|(0,1)|The first term is 0; all terms are below 1 and approach 1.
+If nonempty A⊆B and B is bounded above, then:|sup A≤sup B|sup A≥sup B|sup A<sup B always|sup A=sup B always|Every upper bound for B is an upper bound for A; equality is possible.
+For nonempty bounded A,B⊆R, sup(A+B) equals:|sup A+sup B|max(sup A,sup B)|sup A times sup B|inf A+inf B|Choose a and b within ε/2 of their respective suprema.
+For nonempty bounded S and c<0, sup(cS) equals:|c inf S|c sup S|inf S|sup S/c|Multiplication by a negative scalar reverses the order.
+For nonempty bounded S, inf(-S) equals:|-sup S|-inf S|sup S|inf S|Reflection converts upper bounds into lower bounds.
+Which completeness statement is correct?|Every nonempty subset of R bounded above has a real supremum|Every subset of R has a real supremum|Every bounded set has a maximum|Every nonempty set is bounded|Nonemptiness and boundedness above are essential; membership of the supremum is not required.
+If a≤b for every a∈A,b∈B, with A,B nonempty subsets of R, then:|sup A≤inf B|sup A<inf B always|inf A≥sup B|A=B|Any b∈B bounds A above and any a∈A bounds B below; the extreme bounds can coincide.
+# Sequences: definitions and computations
+The correct quantifier order for a_n→L is:|For every ε>0 there exists N such that every n≥N has abs(a_n-L)<ε|There exists N such that for every ε>0 every n≥N works|For every n there exists ε>0 and N|There exists ε>0 such that every n works|The cutoff may depend on ε; it must control every subsequent term.
+To prove 1/n→0, which positive integer choice always works?|N=floor(1/ε)+1|N=floor(ε)|N=1 for every ε|N=floor(1/ε)-1|N>1/ε ensures 1/n<ε for every n≥N.
+The limit of (3n+8(-1)^n)/(2n+5) is:|3/2|Does not exist|0|4|Divide by n. The oscillating term 8(-1)^n/n tends to zero.
+The sequence (-1)^n is:|Bounded and divergent|Bounded and convergent|Unbounded and divergent|Increasing|Its even and odd subsequences have different limits 1 and -1.
+The limit of (-1)^n/n is:|0|1|-1|Does not exist|Its absolute value is 1/n→0.
+The limit of (3n+1)/(2n²+n) is:|0|3/2|1|∞|The expression is 1/n+1/(2n+1), each tending to zero.
+Changing finitely many terms of a convergent sequence:|Preserves the limit|Always changes the limit|Can make it unbounded|Makes it monotone|Choose a cutoff beyond all changed indices.
+If a_n<L for every n and a_n→a, then:|a≤L|a<L necessarily|a>L|a=L necessarily|Strict inequalities can become equalities: L-1/n→L.
+The sequence -n²:|Tends to -∞ and has no finite real limit|Converges to 0|Is bounded|Oscillates between two values|It eventually lies below every real threshold.
+The vector sequence (1/n,2+(-1)^n/n) converges to:|(0,2)|(1,2)|(0,0)|No vector|Each coordinate converges; finite-dimensional vector convergence is componentwise convergence.
+# Sequences: theorems and traps
+Which implication is always true for real sequences?|Convergent implies bounded|Bounded implies convergent|Convergent implies monotone|Unbounded implies tending to +∞|Convergence bounds the tail, and finitely many initial terms can be bounded separately.
+An increasing sequence bounded above converges to:|The supremum of its range|The maximum of its range necessarily|The infimum of its range|Zero|Completeness gives a supremum, and monotonicity keeps later terms close to it.
+A subsequence of a convergent sequence:|Converges to the same limit|May converge to any limit|Must be eventually constant|Must be monotone|Its strictly increasing indices satisfy n_k≥k, so it stays in the original tail.
+Two subsequences converging to different real numbers imply:|The original sequence diverges|The original sequence is unbounded|The original sequence converges|The original sequence is monotone|A convergent sequence cannot have two different subsequential limits.
+If a_(2n)→L and a_(2n-1)→L, then:|a_n→L|a_n must be constant|a_n is increasing|Nothing can be concluded|Every sufficiently late index is either a sufficiently late even or odd index.
+If a_n→a≠0, then eventually:|abs(a_n)≥abs(a)/2|a_n=a|a_n>0|abs(a_n)<abs(a)/2|Use abs(a_n-a)<abs(a)/2 and the reverse triangle inequality.
+The reciprocal-limit rule a_n→a≠0 requires:|Reciprocals to be defined on the tail; any earlier zeros need separate values or omission|Every a_n positive|a=0|The sequence to be monotone|A nonzero limit guarantees eventual nonzero terms, not nonzero terms at every early index.
+If a_n≤b_n≤c_n and a_n,c_n→L, then:|b_n→L|b_n is monotone|b_n=a_n eventually|b_n has no limit|This is the squeeze theorem; eventual inequalities are also sufficient.
+If a_n→a and b_n→b, then a_n b_n→:|ab|a+b|a/b|No general limit|Use boundedness of one factor and split a_n b_n-ab.
+Which is a convergent but nonmonotone sequence?|(-1)^n/n|(-1)^n|n|1-1/n|The signs alternate, while the magnitudes approach zero.
+# Metrics and open/closed sets
+Which is a metric on R?|abs(x-y)|x-y|abs(x²-y²)|(x-y)²|Absolute difference satisfies all axioms; the others respectively fail nonnegativity, identity, or the triangle inequality.
+Why is (x-y)² not a metric on R?|Triangle inequality fails at 0,1,2|It is negative|It is asymmetric|It is zero for all x,y|d(0,2)=4, whereas d(0,1)+d(1,2)=2.
+For the discrete metric, the open ball B(x,1) is:|{x}|X|empty set|X\{x}|Open balls use d<1, excluding all points at distance exactly 1.
+For the discrete metric, the closed ball of radius 1 is:|X|{x}|empty set|X\{x}|Closed balls use d≤1. This differs from the open ball at radius 1.
+In R with its usual metric, B(2,3) is:|(-1,5)|[-1,5]|(2,3)|[-3,3]|Solve abs(y-2)<3; endpoints are excluded.
+Which is true in every metric space?|Every open ball is open|Every open ball is closed|Every subset is open|Every closed set is bounded|For y∈B(x,r), the positive radius r-d(x,y) gives a ball inside B(x,r).
+An arbitrary union of open sets is:|Open|Always closed|Always bounded|Necessarily finite|At a point of the union, use a ball in one open set containing that point.
+An infinite intersection of open sets is:|Not necessarily open|Always open|Never open|Always empty|The intersection of (-1/n,1/n) is {0}, which is not open in R.
+In a discrete metric space, every subset is:|Both open and closed|Only open|Only closed|Neither|Singleton balls make every subset open; complements are open too.
+For d∞ on R², the open unit ball about 0 is:|(-1,1)×(-1,1)|The Euclidean open unit disk|[-1,1]×[-1,1]|{(x,y):abs(x)+abs(y)<1}|max(abs(x),abs(y))<1 means both coordinates have magnitude less than 1.
+# Continuity
+For f:A⊆R^m→R, continuity at c∈A means:|Every ε>0 admits δ>0 such that x∈A and norm(x-c)<δ imply abs(f(x)-f(c))<ε|There is one δ for all ε|Only some sequence approaching c is required|f must be differentiable at c|The condition must hold for all domain points sufficiently close to c.
+The sequential criterion for continuity uses:|Every sequence in the domain converging to c|One sequence converging to c|Only increasing sequences|Only constant sequences|One well-behaved path or sequence cannot establish continuity.
+The function abs(x) at 0 is:|Continuous but not differentiable|Differentiable but not continuous|Neither|Discontinuous with derivative 0|abs(x)→0, but the left and right difference quotients are -1 and 1.
+The ceiling function is discontinuous at:|Every integer|Every noninteger|Only zero|No point|At an integer k, approach from above to obtain values k+1 instead of k.
+Let f(0)=0 and f(x)=sin(1/x) for x≠0. At 0 it is:|Discontinuous|Continuous|Differentiable|Constant near zero|Sequences approaching zero can give function values 1 and -1.
+Let f(0,0)=0 and f(x,y)=xy/(x²+y²) otherwise. At the origin it is:|Discontinuous|Continuous and differentiable|Continuous but not differentiable|Undefined|Along y=0 values are 0; along y=x≠0 values are 1/2.
+If f is continuous at c and f(c)>0, then:|f is positive on some domain neighborhood of c|f is positive everywhere|f is increasing near c|f has a local maximum at c|Choose ε=f(c)/2 in the continuity definition.
+If f is continuous on [a,b] and f(a)f(b)<0, then:|There is at least one root in (a,b)|There is exactly one root|There are no roots|f must be differentiable|IVT gives existence, while uniqueness needs another argument such as strict monotonicity.
+For continuous f,g at c with g(c)≠0, which is continuous at c?|f/g|1/(f-f)|f/(g-g)|Every quotient regardless of denominator|Continuity of g ensures its denominator stays nonzero sufficiently close to c.
+If f is continuous at c and h is continuous at f(c), the continuous composition at c is:|h∘f|f∘h always|f⁻¹ always|h⁻¹ always|The output of f is fed into h. Domains and order matter.
+# Derivatives of one variable
+Differentiability at an interior point implies:|Continuity there|A local extremum there|A continuous derivative nearby|A nonzero derivative|The difference f(c+h)-f(c) equals a convergent difference quotient times h.
+For f(x)=x², the derivative at c is:|2c|c²|2|c|The difference quotient is 2c+h, tending to 2c.
+For differentiable f,g, (fg)'(c) equals:|f'(c)g(c)+f(c)g'(c)|f'(c)g'(c)|f'(c)+g'(c)|f(c)g(c)|Add and subtract f(c)g(c+h) in the difference quotient.
+For differentiable f,g with g(c)≠0, (f/g)'(c) equals:|(f'(c)g(c)-f(c)g'(c))/g(c)²|f'(c)/g'(c)|(f'(c)g(c)+f(c)g'(c))/g(c)²|f(c)/g(c)|The quotient rule includes the squared denominator and subtraction in the numerator.
+The derivative of sin(log(x²+1)) is:|2x cos(log(x²+1))/(x²+1)|cos(log(x²+1))|2x sin(log(x²+1))|1/(x²+1)|Differentiate each layer in the correct order.
+The linear approximation to f(c+h) is:|f(c)+f'(c)h|f(c)+h|f'(c)+f(c)h|f(c)+f''(c)h²|Differentiability says the omitted error divided by abs(h) tends to zero.
+At an interior local maximum of a differentiable real function:|f'(c)=0|f'(c)>0|f'(c)<0|f''(c)<0 necessarily|Fermat's necessary condition holds. A strict second derivative inequality is sufficient, not necessary.
+A critical point with f'(c)=0 is:|Not necessarily an extremum|Always a maximum|Always a minimum|Never an extremum|f(x)=x³ has a zero derivative at 0 and no extremum there.
+If f is C² near c, f'(c)=0 and f''(c)<0, then c is:|A strict local maximum|A strict local minimum|A global maximum necessarily|Not an extremum|The second derivative test is local; it does not guarantee global optimality.
+If f'(0)=f''(0)=0, classification is:|Inconclusive from these values alone|Always strict minimum|Always strict maximum|Always neither|x⁴, -x⁴, and x³ give three different outcomes with the same first two derivatives at 0.
+# Several variables
+If f is differentiable at c, then:|All partial derivatives exist at c|All second derivatives exist at c|Its gradient is nonzero|All partial derivatives are continuous nearby|Differentiability gives a linear approximation; restricting it to each coordinate yields the partials.
+Existence of all partial derivatives at one point:|Does not ensure continuity there|Ensures differentiability there|Ensures continuity there|Ensures a maximum there|xy/(x²+y²), extended by zero, has zero coordinate partials at the origin but is discontinuous there.
+For f(x,y)=xy², the gradient is:|(y²,2xy)|(2xy,y²)|(y,2x)|(x²,2xy)|Differentiate with respect to one coordinate while holding the other fixed.
+For differentiable f and a unit vector u, D_u f(c) equals:|∇f(c)·u|norm(∇f(c)) always|f(c) times norm(u)|The Hessian determinant|Substitute h=tu into the differentiability expansion.
+When ∇f(c)≠0, the unit direction of steepest increase is:|∇f(c)/norm(∇f(c))|-∇f(c)/norm(∇f(c))|Any perpendicular vector|The zero vector|Cauchy-Schwarz bounds ∇f·u by norm(∇f), with equality in the gradient direction.
+For f(x,y)=x²+y² at (1,2), the directional derivative along (3/5,4/5) is:|22/5|5|10|2|The gradient (2,4) dotted with (3/5,4/5) is (6+16)/5.
+For f(x,y)=x²+3xy+2y², the Hessian is:|[[2,3],[3,4]]|[[2,0],[0,4]]|[[1,3],[3,2]]|[[2,3],[0,4]]|The mixed derivative is 3 and both cross entries agree.
+Under continuous second partial derivatives near c:|The Hessian is symmetric|The Hessian is positive definite|The gradient is zero|f has a local maximum|Clairaut's theorem makes the two mixed derivatives equal.
+For f(x,y)=xy, the tangent plane at (1,2) is:|z=2x+y-2|z=x+y|z=xy|z=2x+2y|Use z=f(1,2)+2(x-1)+(y-2).
+Let f(0,0)=0 and f(x,y)=xy/√(x²+y²) elsewhere. At 0 it is:|Continuous but not differentiable|Discontinuous|Differentiable with gradient (1,1)|Differentiable with gradient (0,0)|abs(f)≤norm((x,y))/2 gives continuity; along x=y the normalized remainder does not approach zero.
+# Optimization and constraints
+For a C² function at an interior local maximum, its Hessian must be:|Negative semidefinite|Negative definite|Positive definite|Invertible|Every directional second derivative is ≤0; zero eigenvalues are allowed.
+At a stationary interior point, a positive definite Hessian implies:|A strict local minimum|A strict local maximum|A global minimum without further assumptions|No extremum|The second-order term is strictly positive in every nonzero direction.
+A symmetric 2×2 Hessian with determinant <0 is:|Indefinite|Positive definite|Negative definite|Zero|Its eigenvalues have opposite signs, so a stationary point is a saddle.
+A continuous function on a nonempty compact feasible set:|Attains both its maximum and minimum|Has exactly one maximum|Has no boundary maximum|Must be differentiable|This is Weierstrass' theorem; uniqueness is not part of it.
+For equality constraints g_j=0 and L=f+Σλ_jg_j, regular stationary points satisfy:|∇f+Σλ_j∇g_j=0 and all g_j=0|Only ∇f=0|λ_j≥0 for every j|Only g_j>0|Equality multipliers have no general sign restriction. Full row rank of Dg is a standard regularity condition.
+The usual equality constraint qualification is:|rank(Dg)=number of equality constraints|Dg=0|All multipliers positive|The Hessian determinant is zero|Independent constraint gradients permit the standard Lagrange multiplier necessary condition.
+For equality-constrained second-order tests, the Lagrangian Hessian is tested on:|Nonzero z satisfying Dg z=0|Only the gradient direction|All z with positive coordinates|Only coordinate axes|These are tangent directions to the regular constraint surface.
+For maximization with h_j≥0 and L=f+Σλ_jh_j, KKT uses:|λ_j≥0 and λ_jh_j=0|λ_j≤0 and λ_jh_j=1|Unrestricted λ_j with no slackness|λ_j>0 for every constraint|This sign convention applies to maximization with nonnegative constraints; a suitable constraint qualification is also needed.
+Under these KKT conditions, an inactive constraint h_j(x*)>0 has:|λ_j=0|λ_j=1|λ_j<0|No restriction on λ_j|Complementary slackness forces λ_jh_j(x*)=0.
+The maximum of xy subject to x+y=2, x,y≥0 is:|1 at (1,1)|2 at (1,1)|0 at (0,2)|Unbounded|xy=x(2-x)=1-(x-1)² on [0,2]. Check endpoints as well.
